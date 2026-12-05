@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>A little invitation ☕</title>
+    <style>
+      :root {
+        --bg1: #fde8d7;
+        --bg2: #f7c9b6;
+        --card: #fffaf5;
+        --ink: #4a2c20;
+        --muted: #8a6a5c;
+        --accent: #c9603a;
+        --accent2: #e8a07c;
+        --yes: #2f9e63;
+        --shadow: 0 20px 50px rgba(120, 60, 30, 0.18);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg1: #2a1a14;
+          --bg2: #4a2a1d;
+          --card: #3a2319;
+          --ink: #fbe9dc;
+          --muted: #c9a893;
+          --accent: #ef8a5f;
+          --accent2: #b8623e;
+          --yes: #4cc88a;
+          --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg1: #2a1a14;
+        --bg2: #4a2a1d;
+        --card: #3a2319;
+        --ink: #fbe9dc;
+        --muted: #c9a893;
+        --accent: #ef8a5f;
+        --accent2: #b8623e;
+        --yes: #4cc88a;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        font-family: Georgia, "Palatino Linotype", serif;
+        color: var(--ink);
+        background: linear-gradient(160deg, var(--bg1), var(--bg2));
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .card {
+        position: relative;
+        background: var(--card);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 34px 24px 30px;
+        max-width: 440px;
+        width: 100%;
+        text-align: center;
+      }
+      .cup {
+        font-size: 76px;
+        line-height: 1;
+        display: inline-block;
+        animation: float 3s ease-in-out infinite;
+      }
+      .steam {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        height: 26px;
+        margin-bottom: -6px;
+      }
+      .steam i {
+        width: 6px;
+        height: 26px;
+        border-radius: 6px;
+        background: linear-gradient(var(--accent2), transparent);
+        opacity: 0;
+        animation: steam 2.4s infinite;
+      }
+      .steam i:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .steam i:nth-child(3) {
+        animation-delay: 1.2s;
+      }
+      @keyframes steam {
+        0% {
+          transform: translateY(10px) scaleY(0.6);
+          opacity: 0;
+        }
+        40% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-14px) scaleY(1.2);
+          opacity: 0;
+        }
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-8px) rotate(-3deg);
+        }
+      }
+      h1 {
+        font-size: clamp(26px, 7vw, 34px);
+        margin: 14px 0 8px;
+        line-height: 1.2;
+      }
+      p {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.5;
+        margin: 0 0 6px;
+      }
+      .btns {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 28px;
+        min-height: 70px;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+        font-weight: bold;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        padding: 14px 30px;
+        font-size: 18px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #yes {
+        background: var(--yes);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(47, 158, 99, 0.35);
+        transform-origin: center;
+      }
+      #yes:active {
+        transform: scale(0.96);
+      }
+      #no {
+        background: var(--card);
+        color: var(--muted);
+        border: 2px solid var(--accent2);
+        touch-action: manipulation;
+      }
+      #no.run {
+        position: fixed;
+        z-index: 50;
+        transition:
+          left 0.25s ease,
+          top 0.25s ease,
+          transform 0.25s;
+      }
+      .hint {
+        min-height: 24px;
+        margin-top: 18px;
+        font-size: 15px;
+        color: var(--accent);
+        font-style: italic;
+      }
+      .hide {
+        display: none !important;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin: 16px 0;
+      }
+      .chip {
+        background: transparent;
+        border: 2px solid var(--accent2);
+        color: var(--ink);
+        padding: 10px 16px;
+        font-size: 15px;
+      }
+      .chip.on {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      textarea,
+      input {
+        width: 100%;
+        font: inherit;
+        font-size: 16px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 2px solid var(--accent2);
+        background: transparent;
+        color: var(--ink);
+        margin-top: 8px;
+      }
+      .send {
+        background: var(--accent);
+        color: #fff;
+        margin-top: 14px;
+        width: 100%;
+      }
+      .big {
+        font-size: 64px;
+        animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0);
+        }
+      }
+      .heart {
+        position: fixed;
+        bottom: -30px;
+        font-size: 24px;
+        pointer-events: none;
+        animation: rise linear forwards;
+        z-index: 60;
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-110vh) rotate(40deg);
+          opacity: 0;
+        }
+      }
+      .bgbean {
+        position: fixed;
+        opacity: 0.12;
+        font-size: 40px;
+        pointer-events: none;
+        animation: float 5s ease-in-out infinite;
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+      /* admin */
+      .stat {
+        display: flex;
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .stat div {
+        flex: 1;
+        background: var(--bg1);
+        border-radius: 16px;
+        padding: 12px;
+      }
+      .stat b {
+        display: block;
+        font-size: 26px;
+        color: var(--accent);
+      }
+      .reply {
+        text-align: left;
+        background: var(--bg1);
+        border-radius: 16px;
+        padding: 14px;
+        margin-top: 10px;
+      }
+      .reply .t {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .reply .a {
+        font-weight: bold;
+        color: var(--yes);
+        font-size: 18px;
+      }
+      .link {
+        color: var(--accent);
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 14px;
+      }
+
+      #adminLoginForm { margin-top: 18px; }
+      #adminDashboard { margin-top: 16px; }
+      #admin .stat { display: flex; gap: 10px; margin: 16px 0; }
+      #admin .stat div { flex: 1; background: var(--bg1); border-radius: 16px; padding: 12px; }
+      #admin .stat b { display: block; font-size: 26px; color: var(--accent); }
+      #admin .reply { text-align: left; background: var(--bg1); border-radius: 16px; padding: 14px; margin-top: 10px; overflow-wrap: anywhere; }
+      #admin .reply .t { font-size: 12px; color: var(--muted); }
+      #admin .reply .a { font-weight: bold; color: var(--yes); font-size: 18px; }
+      #admin .link { color: var(--accent); cursor: pointer; text-decoration: underline; font-size: 14px; }
+      #admin button:disabled { opacity: .65; cursor: wait; }
+
+    </style>
+  </head>
+  <body>
+    <span class="bgbean" style="left: 6%; top: 10%">☕</span
+    ><span class="bgbean" style="right: 8%; top: 22%; animation-delay: 1s"
+      >🫘</span
+    ><span class="bgbean" style="left: 12%; bottom: 12%; animation-delay: 2s"
+      >🫘</span
+    ><span class="bgbean" style="right: 10%; bottom: 8%; animation-delay: 0.5s"
+      >☕</span
+    >
+
+    <div class="wrap">
+      <!-- USER SIDE -->
+      <div class="card" id="ask">
+        <div class="steam"><i></i><i></i><i></i></div>
+        <div class="cup">☕</div>
+        <h1>Hey you… wanna grab a coffee with me?</h1>
+        <p>Just a cozy little hangout. My treat. 💛</p>
+        <div class="btns" id="btns">
+          <button id="yes">Yes! 💚</button>
+          <button id="no">No 🙈</button>
+        </div>
+        <div class="hint" id="hint"></div>
+      </div>
+
+      <div class="card hide" id="done">
+        <div class="big">🥰</div>
+        <h1>Yay! It's a date… I mean, coffee!</h1>
+        <p>When works best for you?</p>
+        <div class="chips" id="chips">
+          <button class="chip">This weekend</button>
+          <button class="chip">After work/class</button>
+          <button class="chip">Next week</button>
+          <button class="chip">Surprise me</button>
+        </div>
+        <textarea
+          id="note"
+          rows="2"
+          maxlength="300"
+          placeholder="Leave a little note (optional) ✍️"
+        ></textarea>
+        <button class="send" id="send">Send it to him 💌</button>
+        <div class="small" id="status"></div>
+      </div>
+
+
+      <!-- ADMIN SIDE -->
+      <div class="card hide" id="admin">
+        <div class="cup" style="font-size: 54px">📬</div>
+        <h1>Admin Inbox</h1>
+        <p id="adminIntro">Sign in to view invitation replies.</p>
+
+        <form id="adminLoginForm">
+          <input id="adminPassword" type="password" autocomplete="current-password"
+            placeholder="Admin password" required />
+          <button class="send" type="submit" id="adminLoginButton">Log in</button>
+        </form>
+
+        <div id="adminDashboard" class="hide">
+          <div class="stat">
+            <div><b id="sYes">0</b>Yes</div>
+            <div><b id="sNo">0</b>Dodged "No"s</div>
+          </div>
+          <div id="list"><p class="small">Loading replies…</p></div>
+          <button class="send" id="refreshReplies" type="button">Refresh inbox</button>
+          <button class="send" id="adminLogout" type="button"
+            style="background:transparent;color:var(--accent);border:2px solid var(--accent2)">
+            Log out
+          </button>
+        </div>
+        <p class="small" id="adminMsg" role="status"></p>
+        <p class="small">
+          <span class="link" id="toUser">Preview the invitation</span>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var $ = function (id) { return document.getElementById(id); };
+        var noCount = 0;
+        var picked = "";
+        var isSubmitting = false;
+
+        var msgs = [
+          "Are you sure? 🥺", "Pretty please? ☕", "Try again 😏",
+          "The button is shy 🙈", "Too slow! 😜", "Nope, can't catch me!",
+          "I'll buy you a pastry too 🥐", "Just say yes already 💚",
+          "Look how sad the cup is ☕😢", "You can't resist 😌"
+        ];
+
+        function isAdmin() { return location.hash === "#admin"; }
+
+        function showAdmin() {
+          $("admin").classList.remove("hide");
+          $("ask").classList.add("hide");
+          $("done").classList.add("hide");
+          $("no").classList.add("hide");
+        }
+
+        function showInvite() {
+          $("admin").classList.add("hide");
+          if (!$("done").dataset.completed) {
+            $("ask").classList.remove("hide");
+          } else {
+            $("done").classList.remove("hide");
+          }
+        }
+
+        function view() {
+          if (isAdmin()) showAdmin();
+          else showInvite();
+        }
+
+        window.addEventListener("hashchange", view);
+        $("toUser").onclick = function () { location.hash = "invite"; };
+
+        // The NO button keeps its original playful dodge behavior.
+        var no = $("no");
+        var yes = $("yes");
+
+        function dodge(event) {
+          if (event) event.preventDefault();
+          noCount++;
+          $("hint").textContent = msgs[(noCount - 1) % msgs.length];
+          no.classList.add("run");
+
+          var w = no.offsetWidth, h = no.offsetHeight, pad = 12;
+          var maxX = Math.max(pad, window.innerWidth - w - pad);
+          var maxY = Math.max(pad, window.innerHeight - h - pad);
+          var r = yes.getBoundingClientRect(), x, y, tries = 0;
+
+          do {
+            x = pad + Math.random() * Math.max(1, maxX - pad);
+            y = pad + Math.random() * Math.max(1, maxY - pad);
+            tries++;
+          } while (tries < 30 && x < r.right + 10 && x + w > r.left - 10 &&
+                   y < r.bottom + 10 && y + h > r.top - 10);
+
+          no.style.left = x + "px";
+          no.style.top = y + "px";
+          no.style.transform = "scale(" + Math.max(0.55, 1 - noCount * 0.05) +
+            ") rotate(" + ((Math.random() - 0.5) * 30) + "deg)";
+          yes.style.transform = "scale(" + Math.min(1.9, 1 + noCount * 0.09) + ")";
+          yes.style.margin = noCount > 3 ? "10px 18px" : "0";
+        }
+
+        ["mouseenter", "touchstart", "pointerdown", "click", "focus"].forEach(function (eventName) {
+          no.addEventListener(eventName, dodge, { passive: false });
+        });
+
+        yes.addEventListener("click", function () {
+          $("ask").classList.add("hide");
+          no.classList.add("hide");
+          $("done").classList.remove("hide");
+          $("done").dataset.completed = "true";
+          hearts();
+        });
+
+        document.querySelectorAll(".chip").forEach(function (chip) {
+          chip.onclick = function () {
+            document.querySelectorAll(".chip").forEach(function (item) {
+              item.classList.remove("on");
+            });
+            chip.classList.add("on");
+            picked = chip.textContent.trim();
+          };
+        });
+
+        $("send").onclick = async function () {
+          if (isSubmitting) return;
+          isSubmitting = true;
+          $("send").disabled = true;
+          $("status").textContent = "Sending…";
+
+          var payload = {
+            answer: "YES",
+            noAttempts: noCount,
+            time: picked,
+            note: $("note").value.trim().slice(0, 300)
+          };
+
+          try {
+            var response = await fetch("/api/replies", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            var result = await response.json().catch(function () { return {}; });
+            if (!response.ok) throw new Error(result.error || "Unable to save your reply.");
+
+            $("status").textContent = "Sent! He's going to be so happy 💛";
+            $("send").textContent = "Sent ✔";
+          } catch (error) {
+            $("status").textContent = "Couldn't send your reply. Please try again.";
+            $("send").disabled = false;
+            isSubmitting = false;
+          }
+        };
+
+        $("adminLoginForm").addEventListener("submit", async function (event) {
+          event.preventDefault();
+          var button = $("adminLoginButton");
+          button.disabled = true;
+          $("adminMsg").textContent = "Signing in…";
+
+          try {
+            var response = await fetch("/api/admin/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ password: $("adminPassword").value })
+            });
+            var result = await response.json().catch(function () { return {}; });
+            if (!response.ok) throw new Error(result.error || "Login failed.");
+
+            $("adminPassword").value = "";
+            $("adminLoginForm").classList.add("hide");
+            $("adminDashboard").classList.remove("hide");
+            $("adminIntro").textContent = "Your coffee invitation replies.";
+            $("adminMsg").textContent = "Signed in successfully.";
+            await loadReplies();
+          } catch (error) {
+            $("adminMsg").textContent = error.message;
+          } finally {
+            button.disabled = false;
+          }
+        });
+
+        async function loadReplies() {
+          $("list").textContent = "Loading replies…";
+          try {
+            var response = await fetch("/api/admin/replies");
+            var result = await response.json().catch(function () { return {}; });
+            if (response.status === 401) {
+              $("adminDashboard").classList.add("hide");
+              $("adminLoginForm").classList.remove("hide");
+              $("adminMsg").textContent = "Please log in to view the inbox.";
+              return;
+            }
+            if (!response.ok) throw new Error(result.error || "Could not load replies.");
+
+            var replies = result.replies || [];
+            var totalNo = replies.reduce(function (sum, reply) {
+              return sum + (Number(reply.no_attempts) || 0);
+            }, 0);
+
+            $("sYes").textContent = replies.length;
+            $("sNo").textContent = totalNo;
+            $("list").textContent = "";
+
+            if (!replies.length) {
+              var empty = document.createElement("p");
+              empty.className = "small";
+              empty.textContent = "Waiting for her answer… 🤞";
+              $("list").appendChild(empty);
+              return;
+            }
+
+            replies.forEach(function (reply) {
+              var box = document.createElement("div");
+              box.className = "reply";
+
+              var answer = document.createElement("div");
+              answer.className = "a";
+              answer.textContent = "She said YES! 🎉";
+              box.appendChild(answer);
+
+              var time = document.createElement("div");
+              time.className = "t";
+              time.textContent = new Date(reply.created_at).toLocaleString() +
+                " · tried to press No " + (Number(reply.no_attempts) || 0) + "x";
+              box.appendChild(time);
+
+              if (reply.preferred_time) {
+                var schedule = document.createElement("div");
+                schedule.style.marginTop = "6px";
+                schedule.textContent = "📅 " + reply.preferred_time;
+                box.appendChild(schedule);
+              }
+
+              if (reply.note) {
+                var note = document.createElement("div");
+                note.style.marginTop = "6px";
+                note.textContent = "💬 “" + reply.note + "”";
+                box.appendChild(note);
+              }
+              $("list").appendChild(box);
+            });
+          } catch (error) {
+            $("list").textContent = "";
+            $("adminMsg").textContent = error.message;
+          }
+        }
+
+        $("refreshReplies").onclick = loadReplies;
+
+        $("adminLogout").onclick = async function () {
+          try {
+            await fetch("/api/admin/logout", { method: "POST" });
+          } finally {
+            $("adminDashboard").classList.add("hide");
+            $("adminLoginForm").classList.remove("hide");
+            $("adminIntro").textContent = "Sign in to view invitation replies.";
+            $("adminMsg").textContent = "You have been logged out.";
+          }
+        };
+
+        // Check whether an existing admin session is still valid.
+        async function checkAdminSession() {
+          try {
+            var response = await fetch("/api/admin/replies");
+            if (response.ok) {
+              $("adminLoginForm").classList.add("hide");
+              $("adminDashboard").classList.remove("hide");
+              $("adminIntro").textContent = "Your coffee invitation replies.";
+              await loadReplies();
+            }
+          } catch (_) {}
+        }
+
+        function hearts() {
+          var emojis = ["💛", "☕", "💚", "🧡", "✨", "🥰"];
+          for (var i = 0; i < 40; i++) {
+            (function (index) {
+              setTimeout(function () {
+                var heart = document.createElement("div");
+                heart.className = "heart";
+                heart.textContent = emojis[index % emojis.length];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = 18 + Math.random() * 26 + "px";
+                heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+                document.body.appendChild(heart);
+                setTimeout(function () { heart.remove(); }, 6500);
+              }, index * 90);
+            })(i);
+          }
+        }
+
+        view();
+        if (isAdmin()) checkAdminSession();
+      })();
+    </script>
+  </body>
+</html>
